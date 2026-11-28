@@ -1,0 +1,103 @@
+:root {
+    --input-background: rgb(209, 209, 210);
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid grey;
+    align-items: center;
+    padding: 0 .5rem;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+h1 {
+    font-family: "Pirata One", serif;
+    letter-spacing: 2px;
+    font-size: 3rem;
+}
+
+input[type="search"] {
+    border-radius: 5px;
+    border: none;
+    background-color: var(--input-background);
+    padding: 8px;
+    font-family: 16px;
+    font-weight: bold;
+}
+
+.theme {
+    background-color: transparent;
+    border: none;
+    font-size: larger;
+    cursor: pointer;
+}
+
+.list {
+
+    button {
+        background-color: rgb(137, 137, 138);
+        padding: .1rem .3rem;
+        cursor: pointer;
+        border: none;
+        font-size: 1.3rem;
+        padding: .4rem .5rem;
+        color: white;
+    }
+
+    :first-child {
+        border-radius: 5px 0 0 5px;
+        font-weight: bolder;
+    }
+
+    :nth-child(2) {
+        font-family: serif;
+        border-radius: 0 5px 5px 0;
+    }
+}
+
+main {
+    padding: 0 .5rem;
+}
+
+.trendinglist {
+    padding: .2rem .3rem;
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    overflow: hidden;
+}
+
+.trendingmovie {
+    position: relative;
+    img {
+        width: 300px;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .details {
+        position: absolute;
+        width: 100%;
+        bottom: .2rem;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;   
+        text-align: center;
+        font-size: clamp(12px,11vw,1.4rem);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-weight: bold;
+    }
+
+}
