@@ -5,7 +5,7 @@ search.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const searchContent = new FormData(e.currentTarget);
-    
+
     const query = searchContent.get("searchContent")?.toString().trim();
 
     if (!query) return;
@@ -19,6 +19,7 @@ search.addEventListener("submit", async (e) => {
 
         const data = await response.json();
         displayResults(data);
+        console.log(data)
     }
     catch (error) {
         console.error("Error:", error);
@@ -27,29 +28,27 @@ search.addEventListener("submit", async (e) => {
     }
 });
 
-function displayResults(data){
+function displayResults(data) {
     resultsContainer.innerHTML = "";
-    
-    if(data.length === 0){
+
+    if (data.length === 0) {
         resultsContainer.innerHTML = "<p>No Results returned</p>";
         return;
     }
-    
+
     data.forEach(item => {
         const show = item.show;
-        const showDiv = document.createElement('div');
-        showDiv.style.border = '1px solid #ccc';
-        showDiv.style.margin = '10px 0';
-        showDiv.style.padding = '10px';
-
-        // The summary contains HTML, so we strip it for safety
-        const summary = show.summary ? show.summary.replace(/<[^>]*>?/gm, '') : 'No summary available.';
-        
-        showDiv.innerHTML = `
-            <h3>${show.name}</h3>
-            <p><strong>Premiered:</strong> ${show.premiered || 'N/A'}</p>
-            <p>${summary}</p>
+        const premiered = show.premiered.split("-");
+        const premieredDate = premiered[0];
+        resultsContainer.innerHTML += `
+            <li class="searchResult">
+            <a href="" class="searchItem">
+                <img src="${show.image["medium"]}" width="40" height="50">
+                <p class="name">${show.name}</p>
+                <p class="rating"><b>Rating</b> ${show.rating["average"]}</p>
+                <p class="dates"><b>Premiered</b> ${premieredDate}</p>
+            </a>
+        </li>
         `;
-        resultsContainer.appendChild(showDiv);
     });
 }
