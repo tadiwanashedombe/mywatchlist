@@ -34,8 +34,10 @@ input[type="search"] {
     border: none;
     background-color: var(--input-background);
     padding: 8px;
-    font-family: 16px;
+    font-size: 16px;
     font-weight: bold;
+    width: 21.5rem;
+    height: 2.5rem;
 }
 
 .theme {
@@ -46,15 +48,13 @@ input[type="search"] {
 }
 
 #results {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: .2rem;
     width: max-content;
     background: linear-gradient(rgb(189, 189, 189),black);
     list-style: none;
     position: absolute;
-    right:50%;
-    translate:50%;
     z-index: 2;
     padding: .3rem;
     border-radius: 5px;

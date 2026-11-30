@@ -30,6 +30,17 @@ search.addEventListener("submit", async (e) => {
 
 function displayResults(data) {
     resultsContainer.innerHTML = "";
+    resultsContainer.style.display = 'flex';
+
+
+    // Hide when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search')) {
+            resultsContainer.style.display = 'none';
+        }
+    });
+
+
 
     if (data.length === 0) {
         resultsContainer.innerHTML = "<p>No Results returned</p>";
@@ -38,17 +49,27 @@ function displayResults(data) {
 
     data.forEach(item => {
         const show = item.show;
+
         const premiered = show.premiered.split("-");
+
         const premieredDate = premiered[0];
+
         resultsContainer.innerHTML += `
             <li class="searchResult">
-            <a href="" class="searchItem">
-                <img src="${show.image["medium"]}" width="40" height="50">
-                <p class="name">${show.name}</p>
-                <p class="rating"><b>Rating</b> ${show.rating["average"]}</p>
-                <p class="dates"><b>Premiered</b> ${premieredDate}</p>
-            </a>
-        </li>
+                <a href="" class="searchItem">
+        
+                    <img src="${show.image["medium"]}" width="40" height="50">
+        
+                    <p class="name">${show.name}</p>
+        
+                    <p class="rating"><b>Rating</b> ${show.rating["average"]}</p>
+        
+                    <p class="dates"><b>Premiered</b> ${premieredDate}</p>
+                </a>
+            </li>
         `;
     });
 }
+
+
+
