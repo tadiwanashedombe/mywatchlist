@@ -16,15 +16,16 @@
 
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="src/css/index.css">
-    <script type="module" src="src/js/index.js"></script>
+    <script type="module" src="src/js/search.mjs"></script>
 </head>
 
 <body>
     <header>
         <button aria-hidden="true" class="mobile-menu"></button>
         <h1>MY WATCHLIST</h1>
-        <form class="search">
-            <input type="search" id="id" placeholder="Movie name...">
+        <form id="search" method="get">
+            <input type="search" name="searchContent" id="searchContent" placeholder="Movie name...">
+            <button type="submit" aria-hidden="true"></button>
         </form>
         <button class="theme">
             ☀️
@@ -33,9 +34,10 @@
             <button id="createList" title="Create new list">+</button>
             <button id="savedLists" title="View Saved Lists">Saved Lists</button>
         </span>
-
+        
     </header>
     <main>
+        <div id="results">        </div>
         <section class="section-trending">
             <h2>TRENDING</h2>
             <ul class="trendinglist">
