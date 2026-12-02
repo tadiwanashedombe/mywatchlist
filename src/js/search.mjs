@@ -56,7 +56,7 @@ function displayResults(data) {
 
         resultsContainer.innerHTML += `
             <li class="searchResult">
-                <a href="" class="searchItem">
+                <a href="/show?id=${show.id}" class="searchItem">
         
                     <img src="${show.image["medium"]}" width="40" height="50">
         
