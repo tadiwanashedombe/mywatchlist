@@ -1,3 +1,5 @@
+import { getApiResponse } from "./utils.mjs";
+
 const search = document.getElementById("search");
 const resultsContainer = document.getElementById("results");
 
@@ -10,22 +12,13 @@ search.addEventListener("submit", async (e) => {
 
     if (!query) return;
 
-    resultsContainer.innerHTML = "<p>Searching...</p>";///make animation
+    resultsContainer.innerHTML = "<p>Searching...</p>";
+    ///make animation
+    
+    const api =`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
 
-    try {
-        const response = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`);
-
-        if (!response.ok) throw new Error("Network response was not ok");
-
-        const data = await response.json();
-        displayResults(data);
-        console.log(data)
-    }
-    catch (error) {
-        console.error("Error:", error);
-        resultsContainer.innerHTML = '<p>Something went wrong. Please try again.</p>';
-
-    }
+    getApiResponse(api,displayResults);
+    
 });
 
 function displayResults(data) {
