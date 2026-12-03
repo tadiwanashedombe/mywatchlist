@@ -1,6 +1,6 @@
-export async function getApiResponse(endpoint,displayResults){
+export async function getApiResponse(endpoint, options, displayResults) {
     try {
-        const response = await fetch(endpoint);
+        const response = await fetch(endpoint, options);
 
         if (!response.ok) throw new Error("Network response was not ok");
 
@@ -9,7 +9,5 @@ export async function getApiResponse(endpoint,displayResults){
     }
     catch (error) {
         console.error("Error:", error);
-        resultsContainer.innerHTML = '<p>Something went wrong. Please try again.</p>';
-
     }
 }

@@ -17,7 +17,12 @@ search.addEventListener("submit", async (e) => {
     
     const api =`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
 
-    getApiResponse(api,displayResults);
+    const options = {
+        Method:"GET",
+        Headers:"application/json"
+    }
+
+    getApiResponse(api,options,displayResults);
     
 });
 
@@ -49,7 +54,7 @@ function displayResults(data) {
 
         resultsContainer.innerHTML += `
             <li class="searchResult">
-                <a href="/show?id=${show.id}" class="searchItem">
+                <a href="/show/?id=${show.id}" class="searchItem">
         
                     <img src="${show.image["medium"]}" width="40" height="50">
         
