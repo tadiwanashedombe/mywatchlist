@@ -28,7 +28,7 @@ export function trendingMovies() {
                 <img src="https://image.tmdb.org/t/p/w300${movie.poster_path}" width="300" height="400">
                 
                 <div class="details">
-                    <p class=""rating> <b>IMDb:</b> ${movie.vote_average.toFixed(1)}/10</p>
+                    <p class="rating"> <b>IMDb:</b> ${movie.vote_average.toFixed(1)}/10</p>
                     <p class="title">${movie.title}</p>
                 </div>
             </a>
