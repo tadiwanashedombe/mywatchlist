@@ -25,7 +25,7 @@ export function trendingMovies() {
         <li class="trendingmovie">
             <a href="#">
 
-                <img src="https://image.tmdb.org/t/p/w300${movie.poster_path}" width="300" height="400">
+                <img src="https://image.tmdb.org/t/p/w300${movie.poster_path}" width="300" height="400" alt="${movie.title} poster">
                 
                 <div class="details">
                     <p class="rating"> <b>IMDb:</b> ${movie.vote_average.toFixed(1)}/10</p>
