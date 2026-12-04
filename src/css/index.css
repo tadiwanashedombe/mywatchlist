@@ -36,7 +36,7 @@ h1 {
     width: 17rem;
     padding: 3px;
     justify-content: flex-start;
-    border:2px solid transparent;
+    border: 2px solid transparent;
 
     .form-search-button {
         background-color: transparent;
@@ -59,6 +59,7 @@ input[type="search"] {
     width: 100%;
     margin-left: 2px;
 }
+
 input[type="search"]:-webkit-autofill,
 input[type="search"]:-webkit-autofill:hover,
 input[type="search"]:-webkit-autofill:focus,
@@ -163,9 +164,24 @@ main {
     padding: 0 .5rem;
 }
 
+section{
+    margin: 1.2rem 0;
+    
+    h2{
+        font-size: 2.4rem;
+        font-family: 'Courier New', Courier, monospace;
+        color: #1c1c1c;
+    }
+}
+
+.trendinglist,
+.movie-list {
+    display: flex;
+    list-style: none;
+}
+
 .trendinglist {
     padding: .2rem .3rem;
-    display: flex;
     gap: 12px;
     list-style: none;
     overflow-x: auto;
@@ -218,20 +234,22 @@ main {
     cursor: auto;
 }
 
-.trendingmovie {
+.trendingmovie,
+.movie {
     position: relative;
-    width: 100%;
+    width: 300px;
+    height: auto;
     scroll-snap-align: start;
     display: flex;
     justify-content: center;
-    
+
 
     a {
         color: black;
     }
 
     img {
-        width:300px;
+        width: 300px;
         height: 400px;
         object-fit: cover;
     }
@@ -271,7 +289,18 @@ main {
 
 }
 
+.latest-movies-list {
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
+.latestmovie img, .latestmovie  .details{
+    border-radius: 4px;
+}
+
+.latestmovie img{
+    border: 3px solid rgba(128, 128, 128, 0.565);
+}
 
 /* mediaquery */
 @media(max-width:500px) {

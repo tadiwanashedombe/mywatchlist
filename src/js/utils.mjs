@@ -22,7 +22,7 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
             ? `https://image.tmdb.org/t/p/w300${movie.poster_path}`
             : "https://placehold.co/300x400?text=No+Poster";
         container.innerHTML += `
-        <li class="${listItem}">
+        <li class="${listItem} movie">
             <a href="/show/?id=${movie.id}">
 
                 <img src="${img_path}" width="300" height="400" alt="${movie.title} poster" loading="lazy">
