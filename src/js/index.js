@@ -1,5 +1,4 @@
-import { trendingMovies } from "./trending";
-import { latestMovies } from "./latest.mjs";
+import { trendingMovies,trendingShows } from "./trending";
 
 trendingMovies();
-latestMovies();
+// trendingShows()

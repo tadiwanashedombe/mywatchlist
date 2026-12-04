@@ -2,7 +2,7 @@ import { getApiResponse, tmdbDisplayResults } from "./utils.mjs";
 
 const bearerKey = import.meta.env.VITE_TMDB_BEARER;
 
-const endpoint = "https://api.themoviedb.org/3/tv/popular?language=en-US&page=1";
+const moviesendpoint = `https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=3&primary_release_year=2026&sort_by=popularity.desc`;
 
 const options = {
   method: 'GET',
@@ -13,5 +13,7 @@ const options = {
 };
 
 export function latestMovies() {
-  getApiResponse(endpoint, options, tmdbDisplayResults,"latestlist","latestmovie");
+  getApiResponse(moviesendpoint, options, tmdbDisplayResults,"latest-movies-list","latestmovie");
 };
+
+latestMovies();
