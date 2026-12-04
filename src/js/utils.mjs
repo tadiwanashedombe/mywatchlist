@@ -1,13 +1,36 @@
-export async function getApiResponse(endpoint, options, displayResults) {
+export async function getApiResponse(endpoint, options, displayResults,listContainer,listItem) {
     try {
         const response = await fetch(endpoint, options);
 
         if (!response.ok) throw new Error("Network response was not ok");
 
         const data = await response.json();
-        displayResults(data);
+        
+        displayResults(data,listContainer,listItem);
     }
     catch (error) {
         console.error("Error:", error);
     }
 }
+
+export function tmdbDisplayResults(data,listContainer,listItem) {
+    const container = document.querySelector(`.${listContainer}`);
+
+    container.innerHTML = "";
+    data.results.forEach(movie => {
+
+      container.innerHTML += `
+        <li class="${listItem}">
+            <a href="#">
+
+                <img src="https://image.tmdb.org/t/p/w300${movie.poster_path}" width="300" height="400" alt="${movie.title} poster" loading="lazy">
+                
+                <div class="details">
+                    <p class="rating"> <b>IMDb:</b> ${movie.vote_average.toFixed(1)}/10</p>
+                    <p class="title">${movie.title}</p>
+                </div>
+            </a>
+        </li>
+      `;
+    });
+  }

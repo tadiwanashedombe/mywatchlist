@@ -220,18 +220,18 @@ main {
 
 .trendingmovie {
     position: relative;
-    flex: 0 0 300px;
+    width: 100%;
     scroll-snap-align: start;
     display: flex;
     justify-content: center;
-
+    
 
     a {
         color: black;
     }
 
     img {
-        width: 300px;
+        width:300px;
         height: 400px;
         object-fit: cover;
     }
