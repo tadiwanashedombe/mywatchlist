@@ -252,6 +252,7 @@ section{
         width: 300px;
         height: 400px;
         object-fit: cover;
+
     }
 
     .details {
@@ -274,7 +275,15 @@ section{
         padding: .2rem;
         border-radius: 4px;
     }
-
+    .release-date{
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        background-color: #00000294;
+        color: #fefe;
+        font-weight: bold;
+        border-radius:  0 4px 0 0;
+    }
     &::scroll-marker {
         content: " ";
         height: 12px;

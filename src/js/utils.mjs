@@ -31,6 +31,7 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
                     <p class="rating"> <b>IMDb:</b> ${movie.vote_average.toFixed(1)}/10</p>
                     <p class="title">${movie.title}</p>
                 </div>
+                <p class="release-date">${movie.release_date}</p>
             </a>
         </li>
       `;
