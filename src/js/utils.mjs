@@ -23,7 +23,7 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
             : "https://placehold.co/300x400?text=No+Poster";
         container.innerHTML += `
         <li class="${listItem}">
-            <a href="#">
+            <a href="/show/?id=${movie.id}">
 
                 <img src="${img_path}" width="300" height="400" alt="${movie.title} poster" loading="lazy">
                 
