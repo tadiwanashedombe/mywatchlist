@@ -1,58 +1,60 @@
 import { getApiResponse } from "./utils.mjs";
 
-const search = document.getElementById("search");
-const resultsContainer = document.getElementById("results");
+export function search() {
 
-search.addEventListener("submit", async (e) => {
-    e.preventDefault();
+    const search = document.getElementById("search");
+    const resultsContainer = document.getElementById("results");
 
-    const searchContent = new FormData(e.currentTarget);
+    search.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-    const query = searchContent.get("searchContent")?.toString().trim();
+        const searchContent = new FormData(e.currentTarget);
 
-    if (!query) return;
+        const query = searchContent.get("searchContent")?.toString().trim();
 
-    resultsContainer.innerHTML = "<p>Searching...</p>";
-    ///make animation
-    
-    const api =`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
+        if (!query) return;
 
-    const options = {
-        Method:"GET",
-        Headers:"application/json"
-    }
+        resultsContainer.innerHTML = "<p>Searching...</p>";
+        ///make animation
 
-    getApiResponse(api,options,displayResults);
-    
-});
+        const api = `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
 
-function displayResults(data) {
-    resultsContainer.innerHTML = "";
-    resultsContainer.style.display = 'flex';
-
-
-    // Hide when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.search')) {
-            resultsContainer.style.display = 'none';
+        const options = {
+            Method: "GET",
+            Headers: "application/json"
         }
+
+        getApiResponse(api, options, displayResults);
+
     });
 
+    function displayResults(data) {
+        resultsContainer.innerHTML = "";
+        resultsContainer.style.display = 'flex';
 
 
-    if (data.length === 0) {
-        resultsContainer.innerHTML = "<p>No Results returned</p>";
-        return;
-    }
+        // Hide when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search')) {
+                resultsContainer.style.display = 'none';
+            }
+        });
 
-    data.forEach(item => {
-        const show = item.show;
 
-        const premiered = show.premiered.split("-");
 
-        const premieredDate = premiered[0];
+        if (data.length === 0) {
+            resultsContainer.innerHTML = "<p>No Results returned</p>";
+            return;
+        }
 
-        resultsContainer.innerHTML += `
+        data.forEach(item => {
+            const show = item.show;
+
+            const premiered = show.premiered.split("-");
+
+            const premieredDate = premiered[0];
+
+            resultsContainer.innerHTML += `
             <li class="searchResult">
                 <a href="/show/?id=${show.id}" class="searchItem">
         
@@ -66,8 +68,9 @@ function displayResults(data) {
                 </a>
             </li>
         `;
-    });
-}
+        });
+    }
 
+}
 
 
