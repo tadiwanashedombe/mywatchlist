@@ -5,7 +5,7 @@ export async function getApiResponse(endpoint, options, displayResults, listCont
         if (!response.ok) throw new Error("Network response was not ok");
 
         const data = await response.json();
-        console.log(data);
+        // console.log(data);
         displayResults(data, listContainer, listItem);
     }
     catch (error) {
@@ -36,4 +36,19 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
         </li>
       `;
     });
+}
+
+export function getParam(param) {
+  const queryString = window.location.search;
+  const urlParams = new URLSearchParams(queryString);
+  const id = urlParams.get(param)
+  return id;
+}
+
+export function footer(){
+    const footer = document.querySelector(".footer");
+    footer.innerHTML = `
+        &copy;${new Date().getFullYear()} &middot; MY WATCHLIST &middot; Tadiwanashe Dombe
+
+    `;
 }

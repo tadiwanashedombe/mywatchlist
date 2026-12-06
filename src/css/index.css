@@ -164,10 +164,10 @@ main {
     padding: 0 .5rem;
 }
 
-section{
+section {
     margin: 1.2rem 0;
-    
-    h2{
+
+    h2 {
         font-size: 2.4rem;
         font-family: 'Courier New', Courier, monospace;
         color: #1c1c1c;
@@ -275,15 +275,17 @@ section{
         padding: .2rem;
         border-radius: 4px;
     }
-    .release-date{
+
+    .release-date {
         position: absolute;
         top: 3px;
         right: 3px;
         background-color: #00000294;
         color: #fefe;
         font-weight: bold;
-        border-radius:  0 4px 0 0;
+        border-radius: 0 4px 0 0;
     }
+
     &::scroll-marker {
         content: " ";
         height: 12px;
@@ -303,12 +305,21 @@ section{
     gap: 8px;
 }
 
-.latestmovie img, .latestmovie  .details{
+.latestmovie img,
+.latestmovie .details {
     border-radius: 4px;
 }
 
-.latestmovie img{
+.latestmovie img {
     border: 3px solid rgba(128, 128, 128, 0.565);
+}
+
+.footer {
+    background-color: rgba(128, 128, 128, 0.565);
+    padding: .3rem;
+    font-weight: 700;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
 }
 
 /* mediaquery */
