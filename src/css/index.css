@@ -336,8 +336,12 @@ section {
     position: relative;
 
     h2 {
-        display: flex;
-        text-align: left;
+        color: white;
+    }
+
+    #tagline {
+        color: #DFE6E9;
+        font-style: italic;
     }
 }
 
@@ -350,7 +354,7 @@ section {
     }
 
     li {
-        margin-left: 3px;
+        margin-left: 4px;
     }
 }
 
@@ -370,10 +374,13 @@ section {
     padding: 1px 7px;
     color: white;
     width: max-content;
+    font-weight: 600;
+    font-family: sans-serif;
 }
 
 .detail {
     padding: .3rem;
+    font-size: 1.3rem;
 }
 
 #details {
@@ -400,11 +407,12 @@ section {
 }
 
 .imdb {
-        background-color: orange;
-        padding: .5rem;
-        border-radius: 12px;
-        margin-right: .8rem;
-    }
+    background-color: orange;
+    padding: .5rem;
+    border-radius: 12px;
+    margin-right: .8rem;
+}
+
 #collection {
     grid-area: collection;
 }
@@ -415,14 +423,33 @@ section {
 
 #release-date {
     grid-area: release;
+
+    .movie-info-release-date {
+        background-color: #211f1f;
+
+    }
 }
 
 #status {
     grid-area: status;
+
+    .released {
+        background-color: #7d7d;
+        color:#000000;
+    }
+
+    .production{
+        background-color: rgb(190, 69, 65);
+    }
 }
 
 #budget {
     grid-area: budget;
+
+    .budget {
+        background-color: #c0bebe;
+        color: #1F1F1F;
+    }
 }
 
 #summary {
@@ -432,8 +459,12 @@ section {
     border-radius: 5px;
     font-size: 1.2rem;
     box-shadow: -10px 10px 20px #343434;
-    color:#94989a
+    text-wrap: pretty;
+    /* color:#94989a */
+    color: #DFE6E9;
 }
+
+
 
 
 .footer {
