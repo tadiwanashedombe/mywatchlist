@@ -1,7 +1,7 @@
 import { getApiResponse, tmdbDisplayResults } from "./utils.mjs";
 
 const bearerKey = import.meta.env.VITE_TMDB_BEARER;
-
+console.log("token:", bearerKey ? bearerKey.slice(0, 10) + "..." : bearerKey);
 const options = {
   method: 'GET',
   headers: {

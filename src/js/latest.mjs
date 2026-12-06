@@ -15,5 +15,3 @@ const options = {
 export function latestMovies() {
   getApiResponse(moviesendpoint, options, tmdbDisplayResults,"latest-movies-list","latestmovie");
 };
-
-latestMovies();
