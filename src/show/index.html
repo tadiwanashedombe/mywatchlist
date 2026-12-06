@@ -1,3 +1,79 @@
-<script type="module" src="/js/show.mjs"></script>
+<!DOCTYPE html>
+<html lang="en">
 
-©️ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist</title>
+
+    <meta name="description"
+        content="My Watchlist is an API powered web application tat channels multiple APIs to gather and display information ">
+    <meta name="author" content="Tadiwanashe Dombe">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/index.css">
+
+    <!-- <script type="module" src="js/index.js"></script> -->
+    <script type="module" src="/js/show.mjs"></script>
+
+</head>
+
+<body>
+    <header>
+        <button aria-hidden="true" class="mobile-menu"></button>
+        <h1>MY WATCHLIST</h1>
+        <button class="theme">
+            ☀️
+        </button>
+        <span class="list">
+            <button id="createList" title="Create new list">+</button>
+            <button id="savedLists" title="View Saved Lists">Saved Lists</button>
+        </span>
+    </header>
+    <main id="movie-info">
+        <section id="movie-info-container">
+            <h2>Avengers: Doomsday</h2>
+
+            <span id="tagline">Meet Your Doom</span>
+            <img src="https://placehold.co/900x500" alt="" id="movie-poster">
+
+            <span id="details">
+                <span class="detail" id="summary">
+                    Beloved heroes from three distinct universes are set on a deadly collision course and
+                    face an existential threat unlike anything they've ever encountered.
+                </span>
+
+                <span class=" detail tags" id="belongs-to-collection">The Avengers Collection</span>
+
+                <span class="detail" id="genre">
+                    <b>Genre</b>
+                    <ul>
+                        <li class="tags">Science Fiction</li>
+                        <li class="tags">Action</li>
+                        <li class="tags">Adventure</li>
+                    </ul>
+                </span>
+                
+                
+                <span id="release-date" class="detail"><b>Release Date </b>2026-12-16</span>
+                
+                <span id="status" class="detail"><b>Status </b>Post Production</span>
+                
+                <span id="status" class="detail"><b class="imdb">IMDb</b> 7.0/10 </span>
+                
+                <span id="budget" class="detail"> <b>Budget </b><b id="dollar-sign">$</b>400000</span>
+                
+                <img src="../mylist.svg" alt="add to watchlist icon" width="35" height="35" id="add-to-watchlist">
+            </span>
+        </section>
+    </main>
+    <footer class="footer">
+
+    </footer>
+</body>
+
+</html>

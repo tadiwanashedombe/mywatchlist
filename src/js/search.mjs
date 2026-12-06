@@ -56,7 +56,7 @@ export function search() {
 
             resultsContainer.innerHTML += `
             <li class="searchResult">
-                <a href="/src/show/?id=${show.id}" class="searchItem">
+                <a href="/src/show/?tvmazeid=${show.id}" class="searchItem">
         
                     <img src="${show.image["medium"]}" width="40" height="50">
         
