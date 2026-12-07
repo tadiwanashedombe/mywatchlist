@@ -251,12 +251,22 @@ section {
     display: flex;
     justify-content: center;
 
+    &:hover {
+        opacity: .8;
+    }
+
+    &:hover .add-to-watchlist {
+        display: block;
+        opacity: 1;
+        cursor: pointer;
+
+    }
 
     a {
         color: black;
     }
 
-    img {
+    img::first-child {
         width: 300px;
         height: 400px;
         object-fit: cover;
@@ -306,11 +316,19 @@ section {
         background-color: rgb(81, 81, 81);
     }
 
+    .add-to-watchlist {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 2px;
+        border: none;
+    }
 }
 
 .latest-movies-list {
     flex-wrap: wrap;
     gap: 8px;
+    justify-content: center;
 }
 
 .latestmovie img,
@@ -344,7 +362,7 @@ section {
         font-style: italic;
     }
 
-    img{
+    img {
         /* width: 900px; */
         /* object-fit:none ; */
     }
@@ -364,6 +382,7 @@ section {
 }
 
 #add-to-watchlist {
+    cursor: pointer;
     grid-area: watchlist;
 }
 
@@ -439,10 +458,10 @@ section {
 
     .released {
         background-color: #7d7d;
-        color:#000000;
+        color: #000000;
     }
 
-    .production{
+    .production {
         background-color: rgb(190, 69, 65);
     }
 }

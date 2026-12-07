@@ -1,5 +1,4 @@
-import { getParam, getMovieInfo } from "./utils.mjs";
-import { addToWatchlist } from "./add-to-watchlist.mjs";
+import { addToWatchlist,getParam, getMovieInfo } from "./utils.mjs";
 
 const tmdbid = getParam("tmdbid");
 

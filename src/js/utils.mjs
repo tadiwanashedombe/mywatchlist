@@ -17,11 +17,14 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
     const container = document.querySelector(`.${listContainer}`);
 
     container.innerHTML = "";
-    data.results.forEach(movie => {
+
+    container.innerHTML = data.results.map(movie => {
+
         const img_path = movie.poster_path
             ? `https://image.tmdb.org/t/p/w300${movie.poster_path}`
             : "https://placehold.co/300x400?text=No+Poster";
-        container.innerHTML += `
+
+        return `
         <li class="${listItem} movie">
             <a href="/show/?tmdbid=${movie.id}">
 
@@ -33,19 +36,35 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
                 </div>
                 <p class="release-date">${movie.release_date}</p>
             </a>
+            <img src="../mylist.svg" alt="add to watchlist icon" width="35" height="35" class="add-to-watchlist" data-id="${movie.id}">
         </li>
+
       `;
+
+    }).join("");
+    container.addEventListener("click", (e) => {
+        // e.preventDefault();
+
+        const btn = e.target.closest(".add-to-watchlist");
+
+
+        const id = Number(btn.dataset.id);
+        if (!btn) return;
+
+        addToWatchlist(id, "tmdbid");
+
     });
+
 }
 
 export function getParam(param) {
-  const queryString = window.location.search;
-  const urlParams = new URLSearchParams(queryString);
-  const id = urlParams.get(param)
-  return id;
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const id = urlParams.get(param)
+    return id;
 }
 
-export function footer(){
+export function footer() {
     const footer = document.querySelector(".footer");
     footer.innerHTML = `
         &copy;${new Date().getFullYear()} &middot; MY WATCHLIST &middot; Tadiwanashe Dombe
@@ -54,8 +73,8 @@ export function footer(){
 }
 
 
-export async function getMovieInfo(endpoint,options,callback) {
-    
+export async function getMovieInfo(endpoint, options, callback) {
+
     try {
 
         const response = await fetch(endpoint, options);
@@ -71,9 +90,28 @@ export async function getMovieInfo(endpoint,options,callback) {
     }
 }
 
-export function setLocalStorage(key,value){
-    localStorage.setItem(key,JSON.stringify(value))
+export function setLocalStorage(key, value) {
+    localStorage.setItem(key, JSON.stringify(value))
 }
-export function getLocalStorage(key){
+export function getLocalStorage(key) {
     return JSON.parse(localStorage.getItem(key));
+}
+
+
+export function addToWatchlist(id, from, watchlist = "watchlist") {
+
+    const storedList = getLocalStorage(watchlist) || { tmdbid: [], tvmazeid: [] };
+
+    const list = storedList[from] || []
+    console.log(id);
+
+    if (list.includes(id)) return;
+    //    movieAlreadyAded()
+    list.push(id);
+
+
+    storedList[from] = list;
+
+    setLocalStorage(watchlist, storedList);
+    console.log("done");
 }
