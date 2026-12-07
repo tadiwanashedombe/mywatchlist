@@ -66,9 +66,14 @@ export async function getMovieInfo(endpoint,options,callback) {
 
         callback(data);
 
-        console.log(data);
     } catch (err) {
         console.error("Error : ", err)
     }
 }
 
+export function setLocalStorage(key,value){
+    localStorage.setItem(key,JSON.stringify(value))
+}
+export function getLocalStorage(key){
+    return JSON.parse(localStorage.getItem(key)) || [];
+}

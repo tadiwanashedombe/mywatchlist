@@ -1,4 +1,5 @@
 import { getParam, getMovieInfo } from "./utils.mjs";
+import { addToWatchlist } from "./add-to-watchlist.mjs";
 
 const tmbdmvid = getParam("tmbdmvid");
 
@@ -15,7 +16,6 @@ const tmdbOptions = {
 };
 
 const tvmazeid = getParam("tvmazeid");
-console.log(tmbdmvid)
 
 const tvmazeEndpoint = `https://api.tvmaze.com/shows/${tvmazeid}`;
 
@@ -28,9 +28,9 @@ const tvmazeOptions = {
 // 
 
 export function displayShowInfo() {
-    if(tvmazeid){
+    if (tvmazeid) {
         getMovieInfo(tvmazeEndpoint, tvmazeOptions, tvmazeMovieInfo);
-    }else{
+    } else {
         getMovieInfo(tmbdEndpoint, tmdbOptions, movieInfo);
     }
 }
@@ -97,6 +97,9 @@ export function movieInfo(data) {
     if (data.belongs_to_collection === null) {
         document.getElementById("collection").style.display = "none"
     }
+
+    document.getElementById("add-to-watchlist")
+    .addEventListener("click", () => addToWatchlist(tmbdmvid,"tmbdmvid"));
 }
 
 export function tvmazeMovieInfo(data) {
@@ -136,6 +139,7 @@ export function tvmazeMovieInfo(data) {
                 </span>
             </span>
     `;
-}
 
+    document.getElementById("add-to-watchlist").addEventListener("click",() =>addToWatchlist(tvmazeid,"tvmazeid"))
+}// setLocalStorage("this",button.dataset.tmdbid)
 // movieInfo();
