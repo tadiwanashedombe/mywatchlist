@@ -1,9 +1,9 @@
 import { getParam, getMovieInfo } from "./utils.mjs";
 import { addToWatchlist } from "./add-to-watchlist.mjs";
 
-const tmbdmvid = getParam("tmbdmvid");
+const tmdbid = getParam("tmdbid");
 
-const tmbdEndpoint = `https://api.themoviedb.org/3/movie/${tmbdmvid}?language=en-US`;
+const tmbdEndpoint = `https://api.themoviedb.org/3/movie/${tmdbid}?language=en-US`;
 
 const bearerKey = import.meta.env.VITE_TMDB_BEARER;
 
@@ -99,7 +99,7 @@ export function movieInfo(data) {
     }
 
     document.getElementById("add-to-watchlist")
-    .addEventListener("click", () => addToWatchlist(tmbdmvid,"tmbdmvid"));
+    .addEventListener("click", () => addToWatchlist(tmdbid,"tmdbid"));
 }
 
 export function tvmazeMovieInfo(data) {
@@ -113,7 +113,7 @@ export function tvmazeMovieInfo(data) {
     contaienr.innerHTML = `
         <h2>${data.name}</h2>
 
-            <img src="${data.image.original}" alt="${data.title} movie-poster" id="movie-poster"  fetchpriority="high">
+            <img src="${data.image.original}" alt="${data.title} movie-poster" id="movie-poster"  width="900" height="500" fetchpriority="high">
 
             <span id="details">
 

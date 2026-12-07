@@ -364,8 +364,7 @@ section {
 }
 
 #add-to-watchlist {
-    position: absolute;
-    right: 2px;
+    grid-area: watchlist;
 }
 
 #dollar-sign {
@@ -392,12 +391,12 @@ section {
     padding: 1rem;
     display: grid;
     grid-template-areas:
-        "rating  collection"
-        "rating  genre"
-        "rating  release"
-        "rating  status"
-        "rating budget"
-        "summary    summary"
+        "rating  collection watchlist"
+        "rating  genre  ."
+        "rating  release ."
+        "rating  status ."
+        "rating budget ."
+        "summary    summary ."
     ;
 }
 

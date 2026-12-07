@@ -23,7 +23,7 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
             : "https://placehold.co/300x400?text=No+Poster";
         container.innerHTML += `
         <li class="${listItem} movie">
-            <a href="/show/?tmbdmvid=${movie.id}">
+            <a href="/show/?tmdbid=${movie.id}">
 
                 <img src="${img_path}" width="300" height="400" alt="${movie.title} poster" loading="lazy">
                 
@@ -75,5 +75,5 @@ export function setLocalStorage(key,value){
     localStorage.setItem(key,JSON.stringify(value))
 }
 export function getLocalStorage(key){
-    return JSON.parse(localStorage.getItem(key)) || [];
+    return JSON.parse(localStorage.getItem(key));
 }
