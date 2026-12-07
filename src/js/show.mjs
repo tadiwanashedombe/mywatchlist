@@ -1,11 +1,34 @@
-import { getParam,getMovieInfo } from "./utils.mjs";
+import { getParam, getMovieInfo } from "./utils.mjs";
 
-const tmbdbmvid = getParam("tmbdbmvid");
-// tvmazeid
+const tmbdmvid = getParam("tmbdmvid");
+
+const tmbdEndpoint = `https://api.themoviedb.org/3/movie/${tmbdmvid}?language=en-US`;
+
+const bearerKey = import.meta.env.VITE_TMDB_BEARER;
+
+const tmdbOptions = {
+    method: 'GET',
+    headers: {
+        Accept: 'application/json',
+        Authorization: `Bearer ${bearerKey}`
+    }
+};
+
+const tvmazeid = getParam("tvmazeid");
+
+const tvmazeEndpoint = `https://api.tvmaze.com/shows/${tvmazeid}`;
+
+const tvmazeOptions = {
+    method: 'GET',
+    headers: {
+        Accept: 'application/json',
+    }
+};
+// 
 
 
-// console.log(tmbdbmvid);
-getMovieInfo(tmbdbmvid,movieInfo);
+// getMovieInfo(tmbdEndpoint, tmdbOptions, movieInfo);
+getMovieInfo(tvmazeEndpoint,tvmazeOptions,tvmazeMovieInfo);
 
 export function movieInfo(data) {
     const contaienr = document.getElementById("movie-info-container");
@@ -14,7 +37,7 @@ export function movieInfo(data) {
         ? `https://image.tmdb.org/t/p/w500${data.backdrop_path}`
         : "https://placehold.co/900x500?text=No+Poster";
 
-    
+
 
     contaienr.innerHTML = `
         <h2>${data.title}</h2>
@@ -32,9 +55,8 @@ export function movieInfo(data) {
                 <span class="detail" id="genre">
                     <b>Genre</b>
                     <ul>
-                        ${
-                            data.genres.map(genre =>`<li class="tags">${genre.name}</li>`).join("")
-                        }
+                        ${data.genres.map(genre => `<li class="tags">${genre.name}</li>`).join("")
+        }
                     </ul>
                 </span>
                 
@@ -67,10 +89,48 @@ export function movieInfo(data) {
             </span>
     `;
 
-    if(data.belongs_to_collection === null){
+    if (data.belongs_to_collection === null) {
         document.getElementById("collection").style.display = "none"
     }
+}
 
+export function tvmazeMovieInfo(data) {
+    const contaienr = document.getElementById("movie-info-container");
+
+    const rating = data.rating?.average != null?
+            `<span id="rating" class="detail">
+             <b class="imdb">IMDb</b> ${data.rating.average?.toFixed(2)?? ""}/10
+             </span>` :"";
+
+    contaienr.innerHTML = `
+        <h2>${data.name}</h2>
+
+            <img src="${data.image.original}" alt="${data.title} movie-poster" id="movie-poster"  fetchpriority="high">
+
+            <span id="details">
+
+                <span class="detail" id="genre">
+                    <b>Genre</b>
+                    <ul>
+                        ${data.genres.map(genre => `<li class="tags">${genre}</li>`).join("")
+        }
+                    </ul>
+                </span>
+                
+                <span id="release-date" class="detail">
+                    <b>Release Date </b>
+                    <span class="tags movie-info-release-date">${data.premiered}</span>
+                </span>
+            
+                ${rating}
+                
+                <img src="../mylist.svg" alt="add to watchlist icon" width="35" height="35" id="add-to-watchlist">
+
+                <span class="detail" id="summary">
+                    ${data.summary}
+                </span>
+            </span>
+    `;
 }
 
 // movieInfo();

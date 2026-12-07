@@ -23,7 +23,7 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
             : "https://placehold.co/300x400?text=No+Poster";
         container.innerHTML += `
         <li class="${listItem} movie">
-            <a href="/show/?tmbdbmvid=${movie.id}">
+            <a href="/show/?tmbdmvid=${movie.id}">
 
                 <img src="${img_path}" width="300" height="400" alt="${movie.title} poster" loading="lazy">
                 
@@ -54,19 +54,8 @@ export function footer(){
 }
 
 
-export async function getMovieInfo(id,callback) {
-    const endpoint = `https://api.themoviedb.org/3/movie/${id}?language=en-US`;
-
-    const bearerKey = import.meta.env.VITE_TMDB_BEARER;
-
-    const options = {
-        method: 'GET',
-        headers: {
-            Accept: 'application/json',
-            Authorization: `Bearer ${bearerKey}`
-        }
-    };
-
+export async function getMovieInfo(endpoint,options,callback) {
+    
     try {
 
         const response = await fetch(endpoint, options);
@@ -81,5 +70,5 @@ export async function getMovieInfo(id,callback) {
     } catch (err) {
         console.error("Error : ", err)
     }
-
 }
+
