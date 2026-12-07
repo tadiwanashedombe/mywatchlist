@@ -251,8 +251,8 @@ section {
     display: flex;
     justify-content: center;
 
-    &:hover {
-        opacity: .8;
+    &:hover img{
+        opacity: .6;
     }
 
     &:hover .add-to-watchlist {
