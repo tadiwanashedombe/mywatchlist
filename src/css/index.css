@@ -22,7 +22,7 @@ header {
 }
 
 main {
-    height: 100dvh;
+    min-height: 100dvh;
 }
 
 .mobile-menu {

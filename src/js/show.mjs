@@ -15,6 +15,7 @@ const tmdbOptions = {
 };
 
 const tvmazeid = getParam("tvmazeid");
+console.log(tmbdmvid)
 
 const tvmazeEndpoint = `https://api.tvmaze.com/shows/${tvmazeid}`;
 
@@ -26,9 +27,13 @@ const tvmazeOptions = {
 };
 // 
 
-
-// getMovieInfo(tmbdEndpoint, tmdbOptions, movieInfo);
-getMovieInfo(tvmazeEndpoint,tvmazeOptions,tvmazeMovieInfo);
+export function displayShowInfo() {
+    if(tvmazeid){
+        getMovieInfo(tvmazeEndpoint, tvmazeOptions, tvmazeMovieInfo);
+    }else{
+        getMovieInfo(tmbdEndpoint, tmdbOptions, movieInfo);
+    }
+}
 
 export function movieInfo(data) {
     const contaienr = document.getElementById("movie-info-container");
@@ -97,10 +102,10 @@ export function movieInfo(data) {
 export function tvmazeMovieInfo(data) {
     const contaienr = document.getElementById("movie-info-container");
 
-    const rating = data.rating?.average != null?
-            `<span id="rating" class="detail">
-             <b class="imdb">IMDb</b> ${data.rating.average?.toFixed(2)?? ""}/10
-             </span>` :"";
+    const rating = data.rating?.average != null ?
+        `<span id="rating" class="detail">
+             <b class="imdb">IMDb</b> ${data.rating.average?.toFixed(2) ?? ""}/10
+             </span>` : "";
 
     contaienr.innerHTML = `
         <h2>${data.name}</h2>
