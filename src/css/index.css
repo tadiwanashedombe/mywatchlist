@@ -147,13 +147,14 @@ input[type="search"]:autofill {
     }
 }
 
-.hide{
+.hide {
     display: none;
 }
+
 .list {
     position: relative;
 
-    .createNewList{
+    .createNewList {
         position: absolute;
         background-color: #232424;
         top: 2.2rem;
@@ -164,13 +165,14 @@ input[type="search"]:autofill {
         padding: .2rem .8rem;
         border: 1px solid black;
 
-        label{
+        label {
             font-size: small;
             font-family: sans-serif;
             cursor: pointer;
             text-transform: uppercase;
         }
-        input{
+
+        input {
             margin: .3rem 0;
             height: 1.7rem;
             border: 1px;
@@ -183,11 +185,13 @@ input[type="search"]:autofill {
             background-color: var(--input-background);
 
         }
-        input:focus{
+
+        input:focus {
             border: 2px solid black;
             outline: none;
         }
-        button{
+
+        button {
             font-size: small;
             width: 100%;
             border-radius: 6px;
@@ -195,13 +199,15 @@ input[type="search"]:autofill {
             transition: background-color .70s ease;
         }
 
-        button:active{
+        button:active {
             background-color: var(--input-background);
         }
-        button:hover{
+
+        button:hover {
             background-color: rgb(101, 101, 102);
         }
     }
+
     button,
     a {
         background-color: rgb(137, 137, 138);
@@ -213,12 +219,12 @@ input[type="search"]:autofill {
         color: white;
         text-decoration: none;
     }
-    
+
     :first-child {
         border-radius: 5px 0 0 5px;
         font-weight: bolder;
     }
-    
+
     :nth-child(2) {
         font-family: serif;
         border-radius: 0 5px 5px 0;
@@ -311,14 +317,14 @@ section {
     justify-content: center;
 
     &:hover img {
-        opacity: .6;
+        filter: blur(5px);
+
     }
 
     &:hover .add-to-watchlist {
+        filter: blur(0);
         display: block;
-        opacity: 1;
         cursor: pointer;
-
     }
 
     a {
@@ -384,10 +390,54 @@ section {
     }
 }
 
+@keyframes enterLeft {
+    from {
+        opacity: 0;
+        translate: -3rem 0;
+        scale: .4;
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes enterRight {
+    from {
+        opacity: 0;
+        translate: 3rem 0;
+        scale: .4;
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        filter: blur(0);
+    }
+}
+
 .latest-movies-list {
     flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
+}
+
+.latestmovie {
+    animation: enterLeft ease;
+    animation-timeline: view();
+    animation-range: entry 0 cover 30%;
+    animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.latestmovie:nth-child(even) {
+      animation-name: enterRight;
+
 }
 
 .latestmovie img,
@@ -574,15 +624,15 @@ section {
     list-style: none;
     font-family: 'Courier New', Courier, monospace;
     font-weight: bold;
-    
-    .watchlist-list-item{
+
+    .watchlist-list-item {
         cursor: pointer;
         padding: .4rem 0;
         text-align: center;
-        transition:transform .3s ease ;
+        transition: transform .3s ease;
     }
 
-    .watchlist-list-item:hover{
+    .watchlist-list-item:hover {
         transform: scale(1.4);
         font-weight: bolder;
     }
@@ -641,8 +691,8 @@ section {
         background-color: #585859;
         width: max-content;
         padding: .3rem;
-        
-        .imdb{
+
+        .imdb {
             border-radius: 7px;
             padding: .2rem;
         }
@@ -665,7 +715,8 @@ section {
         border-radius: 13px 0 0 15px;
         grid-area: poster;
     }
-    .genre{
+
+    .genre {
         display: flex;
         flex-wrap: wrap;
         align-content: flex-start;
@@ -679,24 +730,24 @@ section {
 /* end of watchlist/index */
 
 #toastmsg {
-  position: fixed;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translate(-50%, 20px);
-  background: #222;
-  color: #fff;
-  padding: 0.75rem 1.25rem;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 9999;
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: #222;
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 9999;
 }
 
 #toastmsg.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .footer {
