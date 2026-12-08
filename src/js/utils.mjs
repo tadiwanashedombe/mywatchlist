@@ -23,7 +23,6 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
         const img_path = movie.poster_path
             ? `https://image.tmdb.org/t/p/w300${movie.poster_path}`
             : "https://placehold.co/300x400?text=No+Poster";
-
         return `
         <li class="${listItem} movie">
             <a href="/show/?tmdbid=${movie.id}">

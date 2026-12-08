@@ -430,7 +430,6 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-
     grid-area: rating;
     font-size: 3rem;
     /* background-color: green;     */
@@ -495,6 +494,13 @@ section {
 }
 
 /* start of watchlist/index */
+
+@keyframes line {
+    to {
+        background-size: 100% 3px;
+    }
+}
+
 #watchlist {
     display: flex;
     margin-inline: auto;
@@ -504,30 +510,112 @@ section {
     justify-content: center;
     align-items: center;
     max-width: 20rem;
+    padding: .2rem;
 
     h2 {
         font-weight: bold;
-        padding-bottom: 3px;
+        padding-bottom: 1px;
         background:
-            linear-gradient(90deg, #ff00cc, #00ffcc) 0 100% / 0 5px no-repeat;
-        animation: line 2s ease-in-out infinite alternate;
+            linear-gradient(90deg, #2D3436, #DFE6E9) 0 100% / 100% 3px no-repeat;
+        /* linear-gradient(90deg, #ff00cc, #00ffcc) 0 100% / 100% 3px no-repeat; */
+        /* animation: line 2s ease-in-out infinite alternate; */
     }
 
-}
-
-@keyframes line {
-    to {
-        background-size: 100% 3px;
-    }
 }
 
 .watchlist-list {
-    list-style-position: inside;
+    padding: .4rem 0;
     list-style: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
 }
 
-.watchlist-list-item {
-    text-indent: 1em;
+#mylist {
+    display: flex;
+    flex-direction: column;
+    background-color: #F9F9F0;
+    max-width: 30rem;
+    padding: 1rem;
+    margin-inline: auto;
+    border-radius: 10px;
+
+
+    li {
+
+        list-style: none;
+    }
+
+    h2::first-letter {
+        text-transform: capitalize;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: bold;
+        padding-bottom: 1px;
+        background:
+            linear-gradient(90deg, #ff00cc, #00ffcc) 0 100% / 0 3px no-repeat;
+        animation: line 2s ease-in-out infinite alternate;
+        width: max-content;
+        margin-bottom: .7rem;
+    }
+
+    a {
+        padding: .3rem;
+        display: grid;
+        grid-template-rows: 1fr 1fr auto;
+        text-decoration: none;
+        color: white;
+        background-color: #676767;
+        grid-template-areas:
+            "poster title  checkmark"
+            "poster genre  checkmark"
+            "poster  rating checkmark"
+        ;
+        border-radius: 15px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        margin-bottom: .4rem;
+    }
+
+    .rating {
+        grid-area: rating;
+        border-radius: 12px;
+        background-color: #585859;
+        width: max-content;
+        padding: .3rem;
+        .imdb{
+            border-radius: 7px;
+            padding: .2rem;
+        }
+
+    }
+
+    .title {
+        grid-area: title;
+        padding-left: .3rem;
+    }
+
+    .mark-watched {
+        grid-area: checkmark;
+        text-align: end;
+        border-top-right-radius: 15px;
+    }
+
+    .poster {
+        border-radius: 13px 0 0 15px;
+        grid-area: poster;
+        display: flex;
+        justify-content: center;
+    }
+    .genre{
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        align-items: flex-start;
+        padding-left: .3rem;
+        grid-area: genre;
+        gap: .3rem;
+    }
 }
 
 /* end of watchlist/index */
