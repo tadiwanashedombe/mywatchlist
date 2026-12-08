@@ -1,9 +1,56 @@
-import { getLocalStorage, getMovieInfo } from "./utils.mjs";
+import { getLocalStorage, getMovieInfo, setLocalStorage } from "./utils.mjs";
 
-const list = "watchlist";
+
+const container = document.querySelector(".mylist");
+
+const h2 = document.getElementById("mylist-h2");
+
+export function getSavedLists() {
+    let lists = getLocalStorage("savedLists");
+    if (lists === null) {
+        lists = ["watchlist"];
+        setLocalStorage("savedLists", lists)
+    }
+    const listContainer = document.querySelector(".watchlist-list");
+
+    lists.forEach(list => {
+
+        listContainer.innerHTML += `
+        <li class="watchlist-list-item" data-list="${list}">
+            ${list}
+        </li>
+        `
+    });
+
+    listContainer.addEventListener("click", (e) => {
+
+        const btn = e.target.closest(".watchlist-list-item");
+
+        const listItem = btn.dataset.list;
+        if (!btn) return;
+
+        container.innerHTML = "";
+
+        displayList(listItem);
+    });
+
+}
+
 export function displayList(list) {
 
-    const storedList = getLocalStorage("watchlist") || { tmdbid: [], tvmazeid: [] };
+    const storedList = getLocalStorage(list) || { tmdbid: [], tvmazeid: [] };
+
+        // console.log(storedList);
+
+
+    if (storedList["tvmazeid"].length == 0 && storedList["tmdbid"].length === 0) {
+        h2.textContent = "Empty List";
+        return;
+    }
+    else{
+        h2.textContent = list;
+
+    }
 
     const bearerKey = import.meta.env.VITE_TMDB_BEARER;
 
@@ -19,36 +66,77 @@ export function displayList(list) {
 
     storedList["tmdbid"].forEach(id => {
         const tmbdEndpoint = `https://api.themoviedb.org/3/movie/${id}?language=en-US`;
-        getMovieInfo(tmbdEndpoint, tmdbOptions, displayListItem);
-    });;
+        getMovieInfo(tmbdEndpoint, tmdbOptions, displayTmdbListItem);
+    });
+
+    const tvmazeOptions = {
+        method: 'GET',
+        headers: {
+            Accept: 'application/json',
+        }
+    };
+    storedList["tvmazeid"].forEach(id => {
+        const tvmazeEndpoint = `https://api.tvmaze.com/shows/${id}`;
+        getMovieInfo(tvmazeEndpoint, tvmazeOptions, displayTvmazeListItem);
+    });
 
 }
-// displayList();
-function displayListItem(data) {
-    const container = document.querySelector(".mylist");
-    // console.log(data["title"])
 
-    const img_path = data.poster_path
-        ? `https://image.tmdb.org/t/p/w300${data.poster_path}`
-        : "https://placehold.co/300x400?text=No+Poster";
-    
-        container.innerHTML += `
-        <li class="movie">
-            <a href="/show/?tmdbid=${data.id}">
+function displayTvmazeListItem(data) {
+    console.log(data);
 
-                <img src="${img_path}" width="90" height="40" alt="${data.title} poster" loading="lazy">
+    const img_path = data.image["medium"];
+
+    const rating = data.rating?.average != null ?
+        `<span id="rating" class="detail">
+            <b class="imdb">IMDb</b> ${data.rating.average?.toFixed(2) ?? ""}/10
+        </span>` : ""
+    ;
+
+    container.innerHTML += `
+
+        <li class="watchlist-movie-item">
+            <a href="/show/?tvmazeid=${data.id}" class="watchlist-movie">
+                <img  class="poster" src="${img_path}" alt="${data.name} poster" height="100">
+                <span class="title">${data.name}</span>
+                <span class="rating">
+                    ${rating}
+                </span>
                 
-                <div class="details">
-                    <p class="rating"> <b>IMDb:</b> ${data.vote_average.toFixed(1)}/10</p>
-                    <p class="title">${data.title}</p>
-                </div>
-                <p class="release-date">${data.release_date}</p>
+                <ul class="genre">
+                        ${data.genres.map(genre => `<li class="tags">${genre}</li>`).join("")}
+                </ul>
+
+                <img class="mark-watched" src="/checkmark.svg" alt="checkmark icon" width="25" height="25">
             </a>
-            <img src="../mylist.svg" alt="add to watchlist icon" width="35" height="35" class="add-to-watchlist" data-id="${data.id}">
         </li>
 
       `;
-    
+}
+
+function displayTmdbListItem(data) {
+    const img_path = data.poster_path
+        ? `https://image.tmdb.org/t/p/w300${data.poster_path}`
+        : "https://placehold.co/100x170?text=No+Poster";
+
+    container.innerHTML += `
+
+        <li class="watchlist-movie-item">
+            <a href="/show/?tmdbid=${data.id}" class="watchlist-movie">
+                <img  class="poster" src="${img_path}" alt="${data.title} poster" height="100">
+                <span class="title">${data.title}</span>
+                <span class="rating"><b class="imdb">IMDb</b>${data.vote_average.toFixed(2)}/10</span>
+                
+                <ul class="genre">
+                        ${data.genres.map(genre => `<li class="tags">${genre.name}</li>`).join("")}
+                </ul>
+
+                <img class="mark-watched" src="/checkmark.svg" alt="checkmark icon" width="25" height="25">
+            </a>
+        </li>
+
+      `;
+
 }
 
 // add wathced items to theri own lclstrg

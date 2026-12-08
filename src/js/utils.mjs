@@ -89,7 +89,7 @@ export function getLocalStorage(key) {
 }
 
 
-export function addToWatchlist(id, from, watchlist = "watchlist") {
+export function addToWatchlist(id, from, watchlist = "list3") {
 
     const storedList = getLocalStorage(watchlist) || { tmdbid: [], tvmazeid: [] };
 
@@ -128,3 +128,5 @@ export async function loadHeaderFooter() {
   `;
   
 }
+
+
