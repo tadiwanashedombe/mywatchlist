@@ -56,7 +56,7 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
 
 }
 
-export function getParam(param,method="get") {
+export function getParam(param, method = "get") {
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
     const id = urlParams[method](param);
@@ -89,44 +89,81 @@ export function getLocalStorage(key) {
 }
 
 
-export function addToWatchlist(id, from, watchlist = "list3") {
+export function addToWatchlist(id, from, watchlist = getWatchlist()) {
 
     const storedList = getLocalStorage(watchlist) || { tmdbid: [], tvmazeid: [] };
 
+
     const list = storedList[from] || []
 
-    if (list.includes(id)) return;
-    //    movieAlreadyAded()
+    if (list.includes(id)){
+        toastMsg(`Already added`); return;
+    }
     list.push(id);
 
+    toastMsg(`Added to ${watchlist}`);
 
     storedList[from] = list;
 
     setLocalStorage(watchlist, storedList);
 }
+
+export function setWatchlist(watchlist) {
+    setLocalStorage("currentList",watchlist)
+}
+
+export function getWatchlist() {
+    return getLocalStorage("currentList");
+}
+
+let toastTimeout;
+
+export function toastMsg(msg, duration = 3000) {
+    document.getElementById("toastmsg")?.remove();
+    clearTimeout(toastTimeout);
+
+    const toast = document.createElement("span");
+
+    toast.id = "toastmsg";
+
+    toast.setAttribute("role", "status");
+
+    toast.setAttribute("aria-live", "polite");
+
+    toast.textContent = msg;
+
+    document.body.appendChild(toast);
+
+    requestAnimationFrame(() => toast.classList.add("show"));
+
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+        toast.addEventListener("transitionend", () => toast.remove(), { once: false });
+    }, duration);
+}
 export function renderWithTemplate(templateFn, parentElement) {
-  parentElement.innerHTML = templateFn;
+    parentElement.innerHTML = templateFn;
 }
 
 export async function loadTemplate(path) {
-  const response = await fetch(path);
-  const template = await response.text();
-  return template;
+    const response = await fetch(path);
+    const template = await response.text();
+    return template;
 }
 
 export async function loadHeaderFooter() {
-  const header = await loadTemplate("/partials/header.html");
+    const header = await loadTemplate("/partials/header.html");
 
-  const headerTemplate = document.getElementById("header");
-  const footerTemplate = document.getElementById("footer");
+    const headerTemplate = document.getElementById("header");
+    const footerTemplate = document.getElementById("footer");
 
-  renderWithTemplate(header, headerTemplate);
+    renderWithTemplate(header, headerTemplate);
 
-  footerTemplate.innerHTML = `
+    footerTemplate.innerHTML = `
       &copy;${new Date().getFullYear()} &middot; MY WATCHLIST &middot; Tadiwanashe Dombe
 
   `;
-  
+
 }
 
 
