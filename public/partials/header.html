@@ -19,4 +19,10 @@
 <span class="list">
     <button id="createList" title="Create new list">+</button>
     <a href="/watchlist/" id="savedLists" title="View Saved Lists">Saved Lists</a>
+
+    <form class="hide createNewList" method="GET" action="#s">
+        <label for="listname">Enter List Name:</label>
+        <input type="text" name="listname" id="listname" required pattern="[A-Za-z]+" placeholder="Create List...">
+        <button type="submit">Create List</button>
+    </form>
 </span>

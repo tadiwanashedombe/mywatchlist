@@ -56,10 +56,10 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
 
 }
 
-export function getParam(param) {
+export function getParam(param,method="get") {
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
-    const id = urlParams.get(param)
+    const id = urlParams[method](param);
     return id;
 }
 

@@ -26,9 +26,6 @@ header {
     }
 }
 
-main {
-    min-height: 100dvh;
-}
 
 .mobile-menu {
     display: none;
@@ -150,8 +147,61 @@ input[type="search"]:autofill {
     }
 }
 
+.hide{
+    display: none;
+}
 .list {
+    position: relative;
 
+    .createNewList{
+        position: absolute;
+        background-color: #232424;
+        top: 2.2rem;
+        right: .1rem;
+        color: white;
+        border-radius: 8px;
+        z-index: 1000;
+        padding: .2rem .8rem;
+        border: 1px solid black;
+
+        label{
+            font-size: small;
+            font-family: sans-serif;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        input{
+            margin: .3rem 0;
+            height: 1.7rem;
+            border: 1px;
+            border-radius: 7px;
+            padding: 3px;
+            outline: 2px;
+            font-family: sans-serif;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+            background-color: var(--input-background);
+
+        }
+        input:focus{
+            border: 2px solid black;
+            outline: none;
+        }
+        button{
+            font-size: small;
+            width: 100%;
+            border-radius: 6px;
+            margin: .4rem 0;
+            transition: background-color .70s ease;
+        }
+
+        button:active{
+            background-color: var(--input-background);
+        }
+        button:hover{
+            background-color: rgb(101, 101, 102);
+        }
+    }
     button,
     a {
         background-color: rgb(137, 137, 138);
@@ -163,12 +213,12 @@ input[type="search"]:autofill {
         color: white;
         text-decoration: none;
     }
-
+    
     :first-child {
         border-radius: 5px 0 0 5px;
         font-weight: bolder;
     }
-
+    
     :nth-child(2) {
         font-family: serif;
         border-radius: 0 5px 5px 0;
@@ -176,8 +226,10 @@ input[type="search"]:autofill {
 }
 
 main {
+    min-height: 100dvh;
     padding: 0 .5rem;
 }
+
 
 section {
     margin: 1.2rem 0;
