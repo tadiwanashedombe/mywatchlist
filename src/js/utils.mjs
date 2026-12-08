@@ -64,14 +64,6 @@ export function getParam(param) {
     return id;
 }
 
-export function footer() {
-    const footer = document.querySelector(".footer");
-    footer.innerHTML = `
-        &copy;${new Date().getFullYear()} &middot; MY WATCHLIST &middot; Tadiwanashe Dombe
-
-    `;
-}
-
 
 export async function getMovieInfo(endpoint, options, callback) {
 
@@ -103,7 +95,6 @@ export function addToWatchlist(id, from, watchlist = "watchlist") {
     const storedList = getLocalStorage(watchlist) || { tmdbid: [], tvmazeid: [] };
 
     const list = storedList[from] || []
-    console.log(id);
 
     if (list.includes(id)) return;
     //    movieAlreadyAded()
@@ -113,5 +104,28 @@ export function addToWatchlist(id, from, watchlist = "watchlist") {
     storedList[from] = list;
 
     setLocalStorage(watchlist, storedList);
-    console.log("done");
+}
+export function renderWithTemplate(templateFn, parentElement) {
+  parentElement.innerHTML = templateFn;
+}
+
+export async function loadTemplate(path) {
+  const response = await fetch(path);
+  const template = await response.text();
+  return template;
+}
+
+export async function loadHeaderFooter() {
+  const header = await loadTemplate("/partials/header.html");
+
+  const headerTemplate = document.getElementById("header");
+  const footerTemplate = document.getElementById("footer");
+
+  renderWithTemplate(header, headerTemplate);
+
+  footerTemplate.innerHTML = `
+      &copy;${new Date().getFullYear()} &middot; MY WATCHLIST &middot; Tadiwanashe Dombe
+
+  `;
+  
 }

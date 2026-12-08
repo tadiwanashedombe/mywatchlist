@@ -11,6 +11,7 @@ export default defineConfig({
             input: {
                 main: resolve(__dirname, "src/index.html"),
                 showsinfo: resolve(__dirname, "src/show/index.html"),
+                savedlists: resolve(__dirname, "/watchlist/index.html"),
 
             }
         }
