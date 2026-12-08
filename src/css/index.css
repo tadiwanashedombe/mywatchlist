@@ -89,18 +89,50 @@ input[type="search"]:autofill {
     cursor: pointer;
 }
 
+@keyframes loader {
+    0% {
+        background-size: 0% 3px;
+        background-position: 0 0;
+    }
+
+    50% {
+        background-size: 60% 3px;
+        background-position: 40% 0;
+    }
+
+    0% {
+        background-size: 0% 3px;
+        background-position: 100% 0;
+    }
+}
+
 #results {
-    display: none;
+    /* display: none; */
     flex-direction: column;
     gap: .2rem;
     width: max-content;
-    background: linear-gradient(rgb(189, 189, 189), black);
+    background-color: rgb(110, 108, 108);
     list-style: none;
     position: absolute;
+    top: 2.8rem;
+    right: 50%;
+    transform: translateX(50%);
     z-index: 2;
     padding: .3rem;
     border-radius: 5px;
+
+    .searching-loader {
+        background:
+            linear-gradient(90deg, #9f9d9e, #00ffcc) 0 0 / 0 3px no-repeat;
+        animation: loader 1.5s ease-in-out infinite;
+        width: 20rem;
+        text-align: center;
+        font-weight: 700;
+        padding-top: .7rem;
+    }
 }
+
+
 
 .searchItem {
     background-color: rgba(84, 83, 83, 0.802);
@@ -307,6 +339,8 @@ section {
     cursor: auto;
 }
 
+
+
 .trendingmovie,
 .movie {
     position: relative;
@@ -317,7 +351,7 @@ section {
     justify-content: center;
 
     &:hover img {
-        filter: blur(5px);
+        filter: blur(2px);
 
     }
 
@@ -390,6 +424,10 @@ section {
     }
 }
 
+.trendingmovie .release-date {
+    top: 0;
+}
+
 @keyframes enterLeft {
     from {
         opacity: 0;
@@ -429,14 +467,14 @@ section {
 }
 
 .latestmovie {
-    animation: enterLeft ease;
+    animation: enterLeft cubic-bezier(0.34, 1.56, 0.64, 1) both;
     animation-timeline: view();
-    animation-range: entry 0 cover 30%;
+    animation-range: entry 0 cover 20%;
     animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 .latestmovie:nth-child(even) {
-      animation-name: enterRight;
+    animation-name: enterRight;
 
 }
 
@@ -758,14 +796,70 @@ section {
     text-align: center;
 }
 
-/* mediaquery */
-@media(max-width:500px) {
+/* mediaquery small mobile*/
+@media (max-width:500px) {
     .trendingmovie {
         flex: 0 0 100%;
+
+        .add-to-watchlist {
+            left: 3rem;
+        }
+
+        .release-date {
+            top: 0;
+            right: 3rem;
+        }
 
         .details {
             width: 100%;
             right: 0;
+        }
+    }
+
+    header {
+        display: grid;
+        grid-template-areas:
+            "header list"
+            "search search"
+        ;
+
+        h1 {
+            font-size: 2rem;
+            grid-area: header;
+        }
+
+        .list {
+            grid-area: list;
+        }
+
+        .search {
+            margin-top: 1rem;
+            justify-self: center;
+            grid-area: search;
+        }
+    }
+}
+/* medium */
+@media (max-width:720px) {
+    header {
+        display: grid;
+        grid-template-areas:
+            "header list"
+            "search search"
+        ;
+
+        h1 {
+            grid-area: header;
+        }
+
+        .list {
+            grid-area: list;
+        }
+
+        .search {
+            margin-top: 1rem;
+            justify-self: center;
+            grid-area: search;
         }
     }
 }

@@ -14,8 +14,7 @@ export function search() {
 
         if (!query) return;
 
-        resultsContainer.innerHTML = "<p>Searching...</p>";
-        ///make animation
+        resultsContainer.innerHTML = "<p class='searching-loader'>Searching...</p>";
 
         const api = `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
 
@@ -29,8 +28,9 @@ export function search() {
     });
 
     function displayResults(data) {
+
         resultsContainer.innerHTML = "";
-        resultsContainer.style.display = 'flex';
+        resultsContainer.classList.toggle("hide");
 
 
         // Hide when clicking outside
