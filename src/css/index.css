@@ -81,14 +81,6 @@ input[type="search"]:autofill {
     transition: background-color 5000s ease-in-out 0s;
 }
 
-
-.theme {
-    background-color: transparent;
-    border: none;
-    font-size: larger;
-    cursor: pointer;
-}
-
 @keyframes loader {
     0% {
         background-size: 0% 3px;
@@ -179,9 +171,7 @@ input[type="search"]:autofill {
     }
 }
 
-.hide {
-    display: none;
-}
+
 
 .list {
     position: relative;
@@ -273,7 +263,7 @@ section {
     margin: 1.2rem 0;
 
     h2 {
-        font-size: 2.4rem;
+        font-size: clamp(1.4rem, 4vw, 2.5rem);
         font-family: 'Courier New', Courier, monospace;
         color: #1c1c1c;
     }
@@ -490,7 +480,7 @@ section {
 /* movie info */
 #movie-info {
     margin: 0 auto;
-    width: 920px;
+    max-width: 920px;
 }
 
 #movie-info-container {
@@ -500,6 +490,7 @@ section {
     align-items: center;
     position: relative;
 
+
     h2 {
         color: white;
     }
@@ -507,6 +498,13 @@ section {
     #tagline {
         color: #DFE6E9;
         font-style: italic;
+    }
+
+    #movie-poster {
+        display: block;
+        width: 100%;
+        max-width: 900px;
+        height: auto;
     }
 
 }
@@ -647,6 +645,7 @@ section {
     align-items: center;
     max-width: 20rem;
     padding: .2rem;
+    box-shadow: 0 5px 10px #9f9c9c;
 
     h2 {
         font-weight: bold;
@@ -676,7 +675,7 @@ section {
     }
 }
 
-#mylist {
+.mylist {
     display: flex;
     flex-direction: column;
     background-color: #F9F9F0;
@@ -796,18 +795,22 @@ section {
     text-align: center;
 }
 
+.hide {
+    display: none;
+}
+
 /* mediaquery small mobile*/
 @media (max-width:500px) {
     .trendingmovie {
         flex: 0 0 100%;
 
         .add-to-watchlist {
-            left: 3rem;
+            left: 4.6rem;
         }
 
         .release-date {
             top: 0;
-            right: 3rem;
+            right: 4.8rem;
         }
 
         .details {
@@ -839,6 +842,7 @@ section {
         }
     }
 }
+
 /* medium */
 @media (max-width:720px) {
     header {
@@ -862,4 +866,12 @@ section {
             grid-area: search;
         }
     }
+
+    #details {
+        .detail {
+            font-size: 1rem;
+        }
+    }
+
+
 }

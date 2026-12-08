@@ -1,7 +1,8 @@
 import { getLocalStorage, getMovieInfo, setLocalStorage } from "./utils.mjs";
 
 
-const container = document.querySelector(".mylist");
+const container = document.querySelector("#mylist");
+const listsContainer = document.querySelector(".mylist");
 
 const h2 = document.getElementById("mylist-h2");
 
@@ -30,7 +31,7 @@ export function getSavedLists() {
         if (!btn) return;
 
         container.innerHTML = "";
-
+        listsContainer.classList.remove("hide");
         displayList(listItem);
     });
 
@@ -40,8 +41,6 @@ export function displayList(list) {
 
     const storedList = getLocalStorage(list) || { tmdbid: [], tvmazeid: [] };
 
-        // console.log(storedList);
-
 
     if (storedList["tvmazeid"].length == 0 && storedList["tmdbid"].length === 0) {
         h2.textContent = "Empty List";
@@ -49,7 +48,6 @@ export function displayList(list) {
     }
     else{
         h2.textContent = list;
-
     }
 
     const bearerKey = import.meta.env.VITE_TMDB_BEARER;
@@ -83,7 +81,6 @@ export function displayList(list) {
 }
 
 function displayTvmazeListItem(data) {
-    console.log(data);
 
     const img_path = data.image["medium"];
 
