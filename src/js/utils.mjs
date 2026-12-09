@@ -114,7 +114,7 @@ export function setWatchlist(watchlist) {
 }
 
 export function getWatchlist() {
-    return getLocalStorage("currentList");
+    return getLocalStorage("currentList") ?? "watchlist";
 }
 
 let toastTimeout;
