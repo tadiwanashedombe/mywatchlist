@@ -5,14 +5,14 @@ import { latestMovies } from "./latest.mjs";
 import { loadHeaderFooter } from "./utils.mjs";
 import { getSavedLists } from "./watchlist.mjs";
 import { createList } from "./create-list.mjs";
-import { selectList } from "./select-list.mjs";
+import { displaySelectList } from "./select-list.mjs";
 
 if (document.getElementById("header")) {
 
     await loadHeaderFooter();
     await search();
     await createList();
-    await selectList();
+    await displaySelectList();
 }
 if (document.querySelector(".trendinglist")) trendingMovies();
 
