@@ -1,3 +1,4 @@
+import { getSavedLists } from "./watchlist.mjs";
 export async function getApiResponse(endpoint, options, displayResults, listContainer, listItem) {
     try {
         const response = await fetch(endpoint, options);
@@ -106,6 +107,15 @@ export function addToWatchlist(id, from, watchlist = getWatchlist()) {
     storedList[from] = list;
 
     setLocalStorage(watchlist, storedList);
+
+    let savedLists = getLocalStorage("savedLists");
+    
+    if(savedLists.includes(watchlist))return;
+
+    savedLists.push(watchlist);
+
+    setLocalStorage("savedLists",watchlist);
+
 }
 
 export function setWatchlist(watchlist) {
@@ -114,7 +124,8 @@ export function setWatchlist(watchlist) {
 }
 
 export function getWatchlist() {
-    return getLocalStorage("currentList") ?? "watchlist";
+    const current = getLocalStorage("currentList");
+    return (current && current.length) ? current :  "watchlist";
 }
 
 let toastTimeout;

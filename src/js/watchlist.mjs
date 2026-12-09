@@ -1,4 +1,4 @@
-import { getLocalStorage, getMovieInfo, setLocalStorage } from "./utils.mjs";
+import { getLocalStorage, getMovieInfo, getWatchlist, setLocalStorage, toastMsg } from "./utils.mjs";
 
 
 const container = document.querySelector("#mylist");
@@ -13,12 +13,15 @@ export function getSavedLists() {
         setLocalStorage("savedLists", lists)
     }
     const listContainer = document.querySelector(".watchlist-list");
+    if(!listContainer)return;
+    listContainer.innerHTML = "";
 
     lists.forEach(list => {
 
         listContainer.innerHTML += `
         <li class="watchlist-list-item" data-list="${list}">
-            ${list}
+            ${list} 
+            <img src="/trash.svg" alt="trash-icon" title="delete '${list}' list" width="15">
         </li>
         `
     });
@@ -27,14 +30,39 @@ export function getSavedLists() {
 
         const btn = e.target.closest(".watchlist-list-item");
 
-        const listItem = btn.dataset.list;
         if (!btn) return;
 
-        container.innerHTML = "";
-        listsContainer.classList.remove("hide");
-        displayList(listItem);
-    });
+        const listItem = btn.dataset.list;
 
+        if (e.target.matches("img")) {
+
+            localStorage.removeItem(listItem);
+
+            const savedLists = getLocalStorage("savedLists");
+
+            const updatedSavedLists = savedLists.filter(i => i !== listItem);
+
+            setLocalStorage("savedLists", updatedSavedLists);
+
+            toastMsg(`Deleted list "${listItem}"`);
+
+            const currentList = getLocalStorage("currentList");
+
+            if (currentList.includes(listItem)) {
+                setLocalStorage("currentList", []);
+                
+                setLocalStorage("currentList",getWatchlist());
+
+                toastMsg(`Now Saving to "${getWatchlist()}"`);
+
+            }
+            getSavedLists();
+        } else {
+            container.innerHTML = "";
+            listsContainer.classList.remove("hide");
+            displayList(listItem);
+        }
+    });
 }
 
 export function displayList(list) {
@@ -46,7 +74,7 @@ export function displayList(list) {
         h2.textContent = "Empty List";
         return;
     }
-    else{
+    else {
         h2.textContent = list;
     }
 
@@ -88,7 +116,7 @@ function displayTvmazeListItem(data) {
         `<span id="rating" class="detail">
             <b class="imdb">IMDb</b> ${data.rating.average?.toFixed(2) ?? ""}/10
         </span>` : ""
-    ;
+        ;
 
     container.innerHTML += `
 

@@ -1,10 +1,10 @@
-import { setWatchlist,setLocalStorage, getLocalStorage } from "./utils.mjs";
+import { setWatchlist, setLocalStorage, getLocalStorage } from "./utils.mjs";
 
 
 export function selectList() {
     const listContainer = document.querySelector(".saved-list-items");
 
-    if(!listContainer)return;
+    if (!listContainer) return;
     let lists = getLocalStorage("savedLists");
 
     if (lists === null) {
@@ -16,13 +16,13 @@ export function selectList() {
     .addEventListener("click", (e) => {
         listContainer.classList.toggle("hide");
         listContainer.style.textAlign = "center";
-    });
 
+    });
 
     lists.forEach(list => {
         listContainer.innerHTML += `
             <li class="saved-list-item" data-list="${list}">
-                ${list}
+            ${list}
             </li>
             `
     });
