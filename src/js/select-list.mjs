@@ -1,4 +1,4 @@
-import { setWatchlist, getLocalStorage } from "./utils.mjs";
+import { setWatchlist,setLocalStorage, getLocalStorage } from "./utils.mjs";
 
 
 export function selectList() {
