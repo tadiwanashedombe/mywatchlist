@@ -122,7 +122,7 @@ function displayTvmazeListItem(data) {
 
         <li class="watchlist-movie-item">
             <a href="/show/?tvmazeid=${data.id}" class="watchlist-movie">
-                <img  class="poster" src="${img_path}" alt="${data.name} poster" height="100">
+                <img  class="poster" src="${img_path}" alt="${data.name} poster" height="110">
                 <span class="title">${data.name}</span>
                 <span class="rating">
                     ${rating}
