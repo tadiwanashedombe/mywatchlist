@@ -131,8 +131,6 @@ function displayTvmazeListItem(data) {
                 <ul class="genre">
                         ${data.genres.map(genre => `<li class="tags">${genre}</li>`).join("")}
                 </ul>
-
-                <img class="mark-watched" src="/checkmark.svg" alt="checkmark icon" width="25" height="25">
             </a>
         </li>
 
@@ -148,20 +146,16 @@ function displayTmdbListItem(data) {
 
         <li class="watchlist-movie-item">
             <a href="/show/?tmdbid=${data.id}" class="watchlist-movie">
-                <img  class="poster" src="${img_path}" alt="${data.title} poster" height="100">
+                <img  class="poster" src="${img_path}" alt="${data.title} poster" height="110">
                 <span class="title">${data.title}</span>
                 <span class="rating"><b class="imdb">IMDb</b>${data.vote_average.toFixed(2)}/10</span>
                 
                 <ul class="genre">
                         ${data.genres.map(genre => `<li class="tags">${genre.name}</li>`).join("")}
                 </ul>
-
-                <img class="mark-watched" src="/checkmark.svg" alt="checkmark icon" width="25" height="25">
             </a>
         </li>
 
       `;
 
 }
-
-// add wathced items to theri own lclstrg
