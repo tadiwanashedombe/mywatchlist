@@ -16,11 +16,27 @@
 </button> -->
 <span class="list">
     <button id="createList" title="Create new list">+</button>
-    <a href="/watchlist/" id="savedLists" title="View Saved Lists">Saved Lists</a>
+
+    <span class="saved-list">
+        <a href="/watchlist/" id="savedLists" title="View Saved Lists">Saved Lists</a>
+
+        <button class="toggle-btn">
+            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <ul class="hide saved-list-items">
+            <p class="message">Select list to save to</p>
+        </ul>
+    </span>
+
+
+
 
     <form class="hide createNewList" method="GET" action="#s">
         <label for="listname">Enter List Name:</label>
-        <input type="text" name="listname" id="listname" required pattern="[A-Za-z]+" placeholder="Create List...">
+        <input type="text" name="listname" id="listname" required pattern="[A-Za-z]+" placeholder="Create List..." max="16">
         <button type="submit">Create List</button>
     </form>
 </span>

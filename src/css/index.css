@@ -175,6 +175,8 @@ input[type="search"]:autofill {
 
 .list {
     position: relative;
+    display: flex;
+    flex-direction: row;
 
     .createNewList {
         position: absolute;
@@ -232,6 +234,10 @@ input[type="search"]:autofill {
 
     button,
     a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 2rem;
         background-color: rgb(137, 137, 138);
         padding: .1rem .3rem;
         cursor: pointer;
@@ -244,14 +250,70 @@ input[type="search"]:autofill {
 
     :first-child {
         border-radius: 5px 0 0 5px;
-        font-weight: bolder;
+        margin-right: .2rem;
     }
 
-    :nth-child(2) {
+    .saved-list {
         font-family: serif;
-        border-radius: 0 5px 5px 0;
+        display: flex;
+
+
+        a {
+            border-radius: 0 5px 5px 0;
+
+
+        }
+
+        button {
+            margin-left: .2rem;
+            background-color: rgb(110, 110, 110);
+            border-radius: 50%;
+            transition: transfrom .25s ease;
+        }
+
+        .saved-list-items {
+            position: absolute;
+            background-color: green;
+            list-style: none;
+            background-color: #232424;
+            color: white;
+            padding: .2rem .4rem;
+            border-radius: 3px;
+            right: .7rem;
+            top: 2.1rem;
+            min-width: 10rem;
+            /* display: flex; */
+            flex-direction: column;
+            z-index: 2000;
+            align-items: center;
+
+            p {
+                border-bottom: 3px solid rgb(215, 215, 215);
+                border-radius: 0;
+                color: #9f9c9c;
+                font-weight: 700;
+                font-family: sans-serif;
+
+            }
+        }
+
+        .saved-list-item {
+            font-family: sans-serif;
+            padding: .2rem 0;
+            transition: transform .3s ease;
+            color: #DFE6E9;
+
+        }
+
+        .saved-list-item:hover {
+            transform: scale(1.4);
+            font-weight: bolder;
+            cursor: pointer;
+        }
     }
+
 }
+
 
 main {
     min-height: 100dvh;
@@ -879,11 +941,5 @@ section {
             grid-area: search;
         }
     }
-
-    #details {
-        .detail {
-        }
-    }
-
 
 }

@@ -109,7 +109,8 @@ export function addToWatchlist(id, from, watchlist = getWatchlist()) {
 }
 
 export function setWatchlist(watchlist) {
-    setLocalStorage("currentList",watchlist)
+    setLocalStorage("currentList",watchlist);
+    toastMsg(`Now saving to ${watchlist}`);
 }
 
 export function getWatchlist() {
