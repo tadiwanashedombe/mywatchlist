@@ -45,11 +45,12 @@ export function tmdbDisplayResults(data, listContainer, listItem) {
     container.addEventListener("click", (e) => {
         // e.preventDefault();
 
+        
         const btn = e.target.closest(".add-to-watchlist");
-
-
-        const id = Number(btn.dataset.id);
+        
         if (!btn) return;
+        
+        const id = Number(btn.dataset.id);
 
         addToWatchlist(id, "tmdbid");
 
