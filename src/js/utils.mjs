@@ -114,7 +114,7 @@ export function addToWatchlist(id, from, watchlist = getWatchlist()) {
 
     savedLists.push(watchlist);
 
-    setLocalStorage("savedLists",watchlist);
+    setLocalStorage("savedLists",savedLists);
 
 }
 
